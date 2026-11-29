@@ -8,6 +8,9 @@ export interface AuthContextValue {
   user: ApiUser | null;
   error: string | null;
   signIn: () => Promise<void>;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  registerWithEmail: (displayName: string, email: string, password: string) => Promise<void>;
+  sendPasswordReset: (email: string) => Promise<boolean>;
   signOut: () => Promise<void>;
   retry: () => Promise<void>;
   refreshProfile: () => Promise<void>;

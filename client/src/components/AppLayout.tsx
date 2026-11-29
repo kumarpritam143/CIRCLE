@@ -1,17 +1,17 @@
 
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { LoaderCircle, Sparkles } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import { useAuth } from "../context/useAuth";
-import { Card, PrimaryButton } from "./UI";
+import AuthScreen from "./AuthScreen";
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { pathname } = useLocation();
-  const { status, error, signIn, retry } = useAuth();
+  const { status } = useAuth();
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -32,29 +32,7 @@ export default function AppLayout() {
   }
 
   if (status !== "ready") {
-    const handleAction = status === "signedOut" ? signIn : retry;
-    return (
-      <div className="grid min-h-screen place-items-center bg-[#0b0a12] px-4 py-10 text-white">
-        <Card className="w-full max-w-md p-7 text-center sm:p-9">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 text-2xl font-bold shadow-lg shadow-purple-900/30">
-            C
-          </div>
-          <p className="mt-5 text-xs font-bold tracking-[0.2em] text-purple-300">CIRCLE</p>
-          <h1 className="mt-3 text-2xl font-bold">Your people. Your world.</h1>
-          <p className="mt-3 text-sm leading-6 text-gray-400">
-            Sign in with Google to securely open your profile and connections.
-          </p>
-          {error && <p role="alert" className="mt-4 text-sm text-rose-300">{error}</p>}
-          <PrimaryButton
-            onClick={() => void handleAction()}
-            className="mt-6 w-full"
-          >
-            <Sparkles className="mr-2 inline" size={16} />
-            {status === "signedOut" ? "Continue with Google" : "Try again"}
-          </PrimaryButton>
-        </Card>
-      </div>
-    );
+    return <AuthScreen />;
   }
 
   return (
