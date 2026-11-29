@@ -12,6 +12,7 @@ import {
   LogOut,
   X,
 } from "lucide-react";
+import { useAuth } from "../context/useAuth";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -23,6 +24,17 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
+  const displayName = user?.displayName || user?.email || "Member";
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      setProfileOpen(false);
+    } catch (error) {
+      console.error("Unable to sign out:", error);
+    }
+  };
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -116,8 +128,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
           aria-label="Notifications"
         >
           <Bell size={19} />
-
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-purple-500 ring-2 ring-[#0b0a12]" />
         </button>
 
         {/* Divider */}
@@ -129,16 +139,20 @@ export default function Header({ onMenuClick }: HeaderProps) {
             onClick={() => setProfileOpen(!profileOpen)}
             className="flex items-center gap-2 rounded-xl p-1.5 transition hover:bg-white/5 sm:gap-3"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-purple-900/20">
-              P
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-purple-900/20">
+              {user?.photoURL ? (
+                <img src={user.photoURL} alt="" className="h-full w-full object-cover" />
+              ) : (
+                displayName.charAt(0).toUpperCase()
+              )}
             </div>
 
             <div className="hidden text-left sm:block">
               <p className="text-sm font-semibold text-white">
-                Pritam Das
+                {displayName}
               </p>
               <p className="text-[11px] text-gray-500">
-                Member
+                {user?.email || "Member"}
               </p>
             </div>
 
@@ -160,7 +174,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
               <div className="absolute right-0 top-14 z-50 w-56 rounded-2xl border border-white/10 bg-[#171421] p-2 shadow-2xl shadow-black/40">
                 <div className="border-b border-white/10 px-3 py-3">
-                  <p className="text-sm font-semibold">Pritam Das</p>
+                  <p className="text-sm font-semibold">{displayName}</p>
                   <p className="mt-1 text-xs text-gray-500">
                     Your CIRCLE account
                   </p>
@@ -191,7 +205,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 <div className="my-1 border-t border-white/10" />
 
                 <button
-                  onClick={() => setProfileOpen(false)}
+                  onClick={() => void handleSignOut()}
                   className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-red-400 hover:bg-red-500/10"
                 >
                   <LogOut size={17} />

@@ -14,6 +14,7 @@ import {
   Sparkles,
   LogOut,
 } from "lucide-react";
+import { useAuth } from "../context/useAuth";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -27,7 +28,7 @@ const navigation = [
       { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
       { name: "Discover", path: "/discover", icon: Compass },
       { name: "Matches", path: "/matches", icon: Heart },
-      { name: "Messages", path: "/messages", icon: MessageCircle, badge: "3" },
+      { name: "Messages", path: "/messages", icon: MessageCircle },
     ],
   },
   {
@@ -48,6 +49,16 @@ const navigation = [
 ];
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
+  const { signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+    } catch (error) {
+      console.error("Unable to sign out:", error);
+    }
+  };
+
   return (
     <>
       {/* Mobile overlay */}
@@ -132,12 +143,6 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                             </span>
                           </div>
 
-                          {"badge" in item && item.badge && (
-                            <span className="rounded-full bg-purple-500 px-2 py-0.5 text-[10px] font-bold text-white">
-                              {item.badge}
-                            </span>
-                          )}
-
                           {isActive && (
                             <span className="absolute left-0 h-7 w-1 rounded-r-full bg-purple-500" />
                           )}
@@ -171,7 +176,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             </NavLink>
           </div>
 
-          <button className="mt-4 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-400 hover:bg-white/5 hover:text-red-400">
+          <button
+            onClick={() => void handleSignOut()}
+            className="mt-4 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-400 hover:bg-white/5 hover:text-red-400"
+          >
             <LogOut size={18} />
             Sign out
           </button>

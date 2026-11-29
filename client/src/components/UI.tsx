@@ -3,11 +3,13 @@ import type { ReactNode } from "react";
 
 export function Avatar({
   name,
+  photoURL,
   size = "md",
   online = false,
   className = "",
 }: {
   name: string;
+  photoURL?: string;
   size?: "sm" | "md" | "lg" | "xl";
   online?: boolean;
   className?: string;
@@ -32,14 +34,18 @@ export function Avatar({
   return (
     <div className={`relative shrink-0 ${className}`}>
       <div
-        className={`${sizes[size]} rounded-full bg-gradient-to-br ${colors[index]} flex items-center justify-center font-bold text-white ring-2 ring-white/10`}
+        className={`${sizes[size]} flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-br ${colors[index]} font-bold text-white ring-2 ring-white/10`}
       >
-        {name
-          .split(" ")
-          .map((part) => part[0])
-          .slice(0, 2)
-          .join("")
-          .toUpperCase()}
+        {photoURL ? (
+          <img src={photoURL} alt="" className="h-full w-full object-cover" />
+        ) : (
+          name
+            .split(" ")
+            .map((part) => part[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase()
+        )}
       </div>
 
       {online && (
@@ -157,15 +163,21 @@ export function PrimaryButton({
   children,
   onClick,
   className = "",
+  type = "button",
+  disabled = false,
 }: {
   children: ReactNode;
   onClick?: () => void;
   className?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 }) {
   return (
     <button
+      type={type}
       onClick={onClick}
-      className={`rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-900/20 transition hover:scale-[1.02] hover:brightness-110 ${className}`}
+      disabled={disabled}
+      className={`rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-900/20 transition hover:scale-[1.02] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
     >
       {children}
     </button>
