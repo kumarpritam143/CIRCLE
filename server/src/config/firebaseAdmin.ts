@@ -1,3 +1,4 @@
+
 import {
   initializeApp,
   cert,
@@ -9,15 +10,31 @@ import { getAuth } from "firebase-admin/auth";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const serviceAccountPath = resolve(
-  process.cwd(),
-  "secrets",
-  "circle-service-account.json"
-);
+const encodedCredentials = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
 
-const serviceAccount = JSON.parse(
-  readFileSync(serviceAccountPath, "utf8")
-);
+let serviceAccount: {
+  project_id: string;
+  client_email: string;
+  private_key: string;
+};
+
+if (encodedCredentials) {
+  // Production: Read credentials from Render environment
+  serviceAccount = JSON.parse(
+    Buffer.from(encodedCredentials, "base64").toString("utf8")
+  );
+} else {
+  // Local development: Read credentials from JSON file
+  const serviceAccountPath = resolve(
+    process.cwd(),
+    "secrets",
+    "circle-service-account.json"
+  );
+
+  serviceAccount = JSON.parse(
+    readFileSync(serviceAccountPath, "utf8")
+  );
+}
 
 const firebaseApp =
   getApps().length > 0
