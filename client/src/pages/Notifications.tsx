@@ -28,6 +28,11 @@ const icons = {
 
 export default function Notifications() {
   const [notifications, setNotifications] = useState(initialNotifications);
+  const [filter, setFilter] = useState<"All" | "Unread">("All");
+  const unreadCount = notifications.filter((item) => !item.read).length;
+  const visibleNotifications = notifications.filter((item) =>
+    filter === "All" || !item.read
+  );
 
   const markAllRead = () => {
     setNotifications((previous) =>
@@ -43,6 +48,7 @@ export default function Notifications() {
         action={
           <button
             onClick={markAllRead}
+            disabled={unreadCount === 0}
             className="flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300"
           >
             <CheckCheck size={17} /> Mark all read
@@ -51,23 +57,50 @@ export default function Notifications() {
       />
 
       <div className="mx-auto max-w-4xl">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold">Your activity</p>
+            <p className="mt-1 text-xs text-gray-500">{unreadCount} unread updates</p>
+          </div>
+          <div className="flex rounded-xl border border-white/10 bg-[#151421] p-1">
+            {(["All", "Unread"] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setFilter(option)}
+                aria-pressed={filter === option}
+                className={`rounded-lg px-3 py-2 text-xs transition ${
+                  filter === option ? "bg-purple-600 text-white" : "text-gray-400 hover:text-white"
+                }`}
+              >
+                {option}{option === "Unread" ? ` (${unreadCount})` : ""}
+              </button>
+            ))}
+          </div>
+        </div>
         <Card className="overflow-hidden">
-          {notifications.map((notification) => {
+          {visibleNotifications.length === 0 ? (
+            <div className="px-5 py-12 text-center">
+              <CheckCheck className="mx-auto mb-3 text-emerald-400" size={26} />
+              <p className="text-sm font-semibold">You’re all caught up</p>
+              <p className="mt-1 text-xs text-gray-500">There are no unread updates right now.</p>
+            </div>
+          ) : visibleNotifications.map((notification) => {
             const Icon = icons[notification.type as keyof typeof icons];
 
             return (
               <div
                 key={notification.id}
-                className={`flex items-center gap-4 border-b border-white/5 p-5 last:border-0 ${
+                className={`flex items-start gap-3 border-b border-white/5 p-4 last:border-0 sm:items-center sm:gap-4 sm:p-5 ${
                   !notification.read ? "bg-purple-500/[0.05]" : ""
                 }`}
               >
                 {notification.type === "plan" ? (
-                  <div className="rounded-full bg-purple-500/15 p-3 text-purple-400">
+                  <div className="shrink-0 rounded-full bg-purple-500/15 p-3 text-purple-400">
                     <CalendarDays size={21} />
                   </div>
                 ) : (
-                  <Avatar name={notification.name} size="lg" />
+                  <Avatar name={notification.name} size="md" />
                 )}
 
                 <div className="min-w-0 flex-1">
@@ -78,7 +111,18 @@ export default function Notifications() {
                   <p className="mt-2 text-xs text-gray-500">{notification.time}</p>
                 </div>
 
-                <Icon className="shrink-0 text-purple-400" size={19} />
+                <button
+                  type="button"
+                  disabled={notification.read}
+                  onClick={() => setNotifications((previous) =>
+                    previous.map((item) => item.id === notification.id ? { ...item, read: true } : item)
+                  )}
+                  className="shrink-0 rounded-lg p-2 text-purple-400 hover:bg-white/5 disabled:cursor-default disabled:opacity-40"
+                  aria-label={notification.read ? "Notification read" : `Mark ${notification.name}'s notification as read`}
+                  title={notification.read ? "Read" : "Mark as read"}
+                >
+                  <Icon size={19} />
+                </button>
 
                 {!notification.read && (
                   <span className="h-2 w-2 shrink-0 rounded-full bg-purple-400" />
@@ -88,10 +132,12 @@ export default function Notifications() {
           })}
         </Card>
 
+        {filter === "All" && (
         <div className="mt-8 flex flex-col items-center text-center text-gray-500">
           <Bell size={28} className="mb-2 opacity-40" />
-          <p className="text-xs">You're all caught up with your activity.</p>
+          <p className="text-xs">That’s everything for now.</p>
         </div>
+        )}
       </div>
     </div>
   );

@@ -13,7 +13,6 @@ import {
 import {
   Avatar,
   Card,
-  PageHeader,
   SectionTitle,
   StatCard,
   Badge,
@@ -79,6 +78,49 @@ export default function Dashboard() {
         <StatCard title="Profile Likes" value="18" icon={<Heart size={21} />} change="+8 new likes" />
         <StatCard title="Upcoming Plans" value="03" icon={<CalendarDays size={21} />} change="2 this week" />
         <StatCard title="Messages" value="12" icon={<MessageCircle size={21} />} change="4 unread" />
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <Card className="p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold">Your CIRCLE this week</p>
+              <p className="mt-1 text-xs text-gray-500">A few fresh ways to get involved.</p>
+            </div>
+            <span className="rounded-xl bg-cyan-500/10 p-2.5 text-cyan-300"><Sparkles size={19} /></span>
+          </div>
+          <div className="mt-5 grid grid-cols-3 gap-3">
+            <div className="rounded-xl bg-white/[0.03] p-3">
+              <p className="text-xl font-bold">8</p>
+              <p className="mt-1 text-[11px] leading-4 text-gray-500">new people nearby</p>
+            </div>
+            <div className="rounded-xl bg-white/[0.03] p-3">
+              <p className="text-xl font-bold">3</p>
+              <p className="mt-1 text-[11px] leading-4 text-gray-500">profile visits</p>
+            </div>
+            <div className="rounded-xl bg-white/[0.03] p-3">
+              <p className="text-xl font-bold">2</p>
+              <p className="mt-1 text-[11px] leading-4 text-gray-500">new interests shared</p>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold">Profile strength</p>
+              <p className="mt-1 text-xs text-gray-500">Help people get to know you.</p>
+            </div>
+            <span className="text-lg font-bold text-purple-300">75%</span>
+          </div>
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400" />
+          </div>
+          <p className="mt-3 text-xs leading-5 text-gray-400">Add a few photos and a favorite local spot to complete your profile.</p>
+          <Link to="/profile" className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-purple-300 hover:text-purple-200">
+            Complete your profile <ArrowRight size={14} />
+          </Link>
+        </Card>
       </div>
 
       <section>

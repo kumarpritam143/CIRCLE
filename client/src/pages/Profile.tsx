@@ -5,9 +5,11 @@ import {
   GraduationCap,
   Camera,
   Edit3,
-  Heart,
   Users,
   CalendarDays,
+  Coffee,
+  Languages,
+  Clock3,
 } from "lucide-react";
 
 import { Avatar, Badge, Card, PageHeader } from "../components/UI";
@@ -72,6 +74,24 @@ export default function Profile() {
         </div>
       </Card>
 
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <Card className="p-5">
+          <div className="mb-3 inline-flex rounded-xl bg-purple-500/10 p-2.5 text-purple-300"><Users size={18} /></div>
+          <p className="text-sm font-semibold">Here to meet</p>
+          <p className="mt-2 text-xs leading-5 text-gray-400">New friends, local creatives, and people to explore with.</p>
+        </Card>
+        <Card className="p-5">
+          <div className="mb-3 inline-flex rounded-xl bg-cyan-500/10 p-2.5 text-cyan-300"><Languages size={18} /></div>
+          <p className="text-sm font-semibold">Languages</p>
+          <p className="mt-2 text-xs leading-5 text-gray-400">English · Hindi · Bengali</p>
+        </Card>
+        <Card className="p-5">
+          <div className="mb-3 inline-flex rounded-xl bg-amber-500/10 p-2.5 text-amber-300"><Coffee size={18} /></div>
+          <p className="text-sm font-semibold">Ideal first meetup</p>
+          <p className="mt-2 text-xs leading-5 text-gray-400">A cozy cafe and a conversation that runs long.</p>
+        </Card>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
           <h3 className="mb-5 text-lg font-semibold">About me</h3>
@@ -81,6 +101,7 @@ export default function Profile() {
             <p><GraduationCap className="mr-3 inline text-purple-400" size={18} />Computer Science Graduate</p>
             <p><MapPin className="mr-3 inline text-purple-400" size={18} />Bhagalpur, Bihar</p>
             <p><CalendarDays className="mr-3 inline text-purple-400" size={18} />Joined November 2026</p>
+            <p><Clock3 className="mr-3 inline text-purple-400" size={18} />Usually active evenings</p>
           </div>
         </Card>
 

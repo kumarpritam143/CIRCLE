@@ -20,6 +20,7 @@ interface HeaderProps {
 export default function Header({ onMenuClick }: HeaderProps) {
   const [search, setSearch] = useState("");
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const navigate = useNavigate();
 
@@ -28,6 +29,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
     if (search.trim()) {
       navigate(`/discover?search=${encodeURIComponent(search.trim())}`);
+      setMobileSearchOpen(false);
     }
   };
 
@@ -71,6 +73,33 @@ export default function Header({ onMenuClick }: HeaderProps) {
             </button>
           )}
         </form>
+
+        <button
+          type="button"
+          onClick={() => setMobileSearchOpen((open) => !open)}
+          className="rounded-xl border border-white/[0.08] p-2.5 text-gray-400 hover:bg-white/5 hover:text-white sm:hidden"
+          aria-label={mobileSearchOpen ? "Close search" : "Search"}
+          aria-expanded={mobileSearchOpen}
+        >
+          <Search size={19} />
+        </button>
+        {mobileSearchOpen && (
+          <form
+            onSubmit={handleSearch}
+            className="absolute left-4 right-4 top-[calc(100%+0.5rem)] z-40 rounded-2xl border border-white/10 bg-[#171421] p-3 shadow-xl shadow-black/30 sm:hidden"
+          >
+            <label className="sr-only" htmlFor="mobile-discover-search">Search people and places</label>
+            <input
+              id="mobile-discover-search"
+              type="search"
+              autoFocus
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search people, interests, places..."
+              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.035] px-4 py-3 text-sm text-white outline-none placeholder:text-gray-500 focus:border-purple-500/50"
+            />
+          </form>
+        )}
 
         <span className="hidden text-xs font-semibold tracking-wider text-gray-500 xl:block">
           YOUR PEOPLE. YOUR WORLD.

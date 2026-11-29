@@ -59,7 +59,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(18rem,calc(100vw-2rem))] flex-col overflow-y-auto
         border-r border-white/[0.07] bg-[#100e19]
         transition-transform duration-300 lg:sticky lg:top-0
         lg:h-screen lg:translate-x-0
@@ -91,7 +91,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-8 overflow-y-auto px-4 py-7">
+        <nav className="flex-1 space-y-8 px-4 py-7">
           {navigation.map((section) => (
             <div key={section.title}>
               <p className="mb-4 px-4 text-[10px] font-bold tracking-[2px] text-gray-500">
@@ -108,7 +108,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                       to={item.path}
                       onClick={onClose}
                       className={({ isActive }) =>
-                        `group flex items-center justify-between rounded-xl px-4 py-3 transition-all ${
+                        `group relative flex items-center justify-between rounded-xl px-4 py-3 transition-all ${
                           isActive
                             ? "bg-purple-500/15 text-purple-300"
                             : "text-gray-400 hover:bg-white/[0.05] hover:text-white"

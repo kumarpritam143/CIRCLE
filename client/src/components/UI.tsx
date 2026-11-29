@@ -75,14 +75,14 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-      <div>
+    <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="min-w-0">
         <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
           {title}
         </h1>
-        <p className="mt-2 text-sm text-gray-400">{subtitle}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-400">{subtitle}</p>
       </div>
-      {action}
+      {action && <div className="w-full shrink-0 sm:w-auto">{action}</div>}
     </div>
   );
 }
@@ -120,7 +120,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="text-lg font-semibold text-white">{title}</h2>
+      <h2 className="text-base font-semibold text-white sm:text-lg">{title}</h2>
       {action}
     </div>
   );
